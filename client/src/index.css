@@ -1,0 +1,280 @@
+/* Import Tailwind CSS */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined');
+
+/* Leaflet CSS removed; Google Maps uses JS API-loaded styles */
+
+/* Dark mode styles */
+.dark {
+  color-scheme: dark;
+}
+
+/* Custom scrollbar for dark mode */
+.dark ::-webkit-scrollbar {
+  width: 8px;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #111111;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #333333;
+  border-radius: 4px;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #444444;
+}
+
+/* Light mode scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Material Symbols Configuration */
+.material-symbols-outlined {
+  font-variation-settings:
+    'FILL' 0,
+    'wght' 400,
+    'GRAD' 0,
+    'opsz' 24;
+}
+
+/* Custom CSS Variables */
+:root {
+  --primary: #11d452;
+  --background-light: #f6f8f6;
+  --background-dark: #102216;
+  --secondary: #757575;
+  --accent: #00BCD4;
+}
+
+/* Base Styles */
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  min-height: max(884px, 100dvh);
+}
+
+/* Form Input Styles */
+.form-input {
+  @apply w-full bg-transparent focus:outline-none text-gray-800 dark:text-white;
+}
+
+/* Container Queries */
+@container (min-width: 480px) {
+  .@[480px]:p-4 {
+    padding: 1rem;
+  }
+  .@[480px]:gap-8 {
+    gap: 2rem;
+  }
+  .@[480px]:px-4 {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .@[480px]:py-3 {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+  .@[480px]:rounded-xl {
+    border-radius: 0.75rem;
+  }
+  .@[480px]:px-8 {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+  .@[480px]:pb-6 {
+    padding-bottom: 1.5rem;
+  }
+  .@[480px]:pt-8 {
+    padding-top: 2rem;
+  }
+}
+
+/* Map Container */
+.map-container {
+  height: 400px;
+  width: 100%;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* Loading Spinner */
+.loading-spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid var(--primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0ea53e;
+}
+
+/* Dark Mode Styles */
+.dark {
+  color-scheme: dark;
+}
+
+.dark body {
+  background-color: var(--background-dark);
+  color: white;
+}
+
+/* Animation Classes */
+.transition-colors {
+  transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
+}
+
+.hover\:bg-primary\/90:hover {
+  background-color: rgba(17, 212, 82, 0.9);
+}
+
+.hover\:bg-primary\/30:hover {
+  background-color: rgba(17, 212, 82, 0.3);
+}
+
+/* Utility Classes */
+.text-primary {
+  color: var(--primary);
+}
+
+.bg-primary {
+  background-color: var(--primary);
+}
+
+.bg-primary\/20 {
+  background-color: rgba(17, 212, 82, 0.2);
+}
+
+.bg-primary\/10 {
+  background-color: rgba(17, 212, 82, 0.1);
+}
+
+.bg-accent {
+  background-color: var(--accent);
+}
+
+.hover\:bg-accent\/90:hover {
+  background-color: rgba(0, 188, 212, 0.9);
+}
+
+.border-primary {
+  border-color: var(--primary);
+}
+
+.border-primary\/50 {
+  border-color: rgba(17, 212, 82, 0.5);
+}
+
+.border-primary\/70 {
+  border-color: rgba(17, 212, 82, 0.7);
+}
+
+.text-secondary {
+  color: var(--secondary);
+}
+
+.bg-background-light {
+  background-color: var(--background-light);
+}
+
+.bg-background-dark {
+  background-color: var(--background-dark);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .map-container {
+    height: 300px;
+  }
+}
+
+/* Focus States */
+.focus\:outline-none:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+/* Shadow Utilities */
+.shadow-lg {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.shadow-\[0_-4px_12px_rgba\(0\,0\,0\,0\.1\)\] {
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.dark .shadow-\[0_-4px_12px_rgba\(0\,0\,0\,0\.5\)\] {
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* Hover States */
+.group\/design-root:hover .group-hover\/design-root {
+  /* Add any group hover styles here */
+}
+
+/* Backdrop Blur */
+.backdrop-blur {
+  backdrop-filter: blur(8px);
+}
+
+/* Opacity Utilities */
+.opacity-0 {
+  opacity: 0;
+}
+
+.group:hover .group-hover\:opacity-100 {
+  opacity: 1;
+}
+
+/* Pointer Events */
+.pointer-events-none {
+  pointer-events: none;
+}
+
+/* Z-index */
+.z-10 {
+  z-index: 10;
+}
